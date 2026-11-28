@@ -377,6 +377,7 @@ main {
 .portfolio-card {
   position: relative;
   overflow: hidden;
+  overflow-wrap: break-word;
   background-color: var(--portfolio-surface);
   border: 3px solid var(--portfolio-border);
   border-radius: 1.35rem;
