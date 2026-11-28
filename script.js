@@ -1,9 +1,6 @@
 (() => {
   "use strict";
 
-  // แก้ไขค่าเริ่มต้นของโหมดสีตรงนี้ได้ ("light" หรือ "dark")
-  const DEFAULT_THEME = "light";
-
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
   const themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
@@ -20,19 +17,21 @@
     }
   }
 
-  applyTheme(DEFAULT_THEME);
+  function toggleTheme() {
+    const currentTheme = root.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const currentTheme = root.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
-      const nextTheme = currentTheme === "dark" ? "light" : "dark";
-
+    if (themeToggle) {
       themeToggle.classList.remove("is-toggling");
       void themeToggle.offsetWidth;
       themeToggle.classList.add("is-toggling");
+    }
 
-      applyTheme(nextTheme);
-    });
+    applyTheme(nextTheme);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", toggleTheme);
   }
 
   const revealElements = document.querySelectorAll(".reveal");
